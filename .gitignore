@@ -1,0 +1,7 @@
+runs/
+data.yaml
+*.pt
+!results/best.pt
+results/alerts/
+__pycache__/
+.ipynb_checkpoints/
