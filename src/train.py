@@ -22,13 +22,14 @@ def main():
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--name", default="ppe")
+    ap.add_argument("--fraction", type=float, default=1.0, help="share of training images to use (e.g. 0.5 for a quick CPU run)")
     args = ap.parse_args()
 
     model = YOLO(args.model)
     model.train(
         data=args.data, epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
         project="runs", name=args.name, exist_ok=True,
-        patience=15, seed=0, plots=True,
+        patience=15, seed=0, plots=True, fraction=args.fraction,
     )
     run_dir = Path(model.trainer.save_dir)
     best = run_dir / "weights" / "best.pt"
@@ -43,7 +44,8 @@ def main():
     lines = [
         f"## Detection metrics ({split} split)",
         "",
-        f"Model: `{args.model}` fine-tuned for {args.epochs} epochs at {args.imgsz}px.",
+        f"Model: `{args.model}` fine-tuned for {args.epochs} epochs at {args.imgsz}px"
+        + (f" on {args.fraction:.0%} of the training images." if args.fraction < 1 else "."),
         "",
         "| Class | Precision | Recall | mAP@50 | mAP@50-95 |",
         "|---|---|---|---|---|",
