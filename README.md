@@ -54,7 +54,7 @@ python src/train.py --model yolo26n.pt --epochs 50
 python src/alert.py --weights results/best.pt --source site_video.mp4
 ```
 
-Or open the notebook in Colab: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nmgavinash-stack/construction-ppe-alerts/blob/main/notebooks/train_colab.ipynb) (Runtime → T4 GPU).
+Or open the notebook in Colab: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nmgavinash-stack/construction-ppe-alerts/blob/main/notebooks/train_colab.ipynb) (Runtime → T4 GPU), or upload `notebooks/train_kaggle.ipynb` to Kaggle Notebooks (GPU T4 x2, dataset added as input).
 
 Example event-log entry:
 
